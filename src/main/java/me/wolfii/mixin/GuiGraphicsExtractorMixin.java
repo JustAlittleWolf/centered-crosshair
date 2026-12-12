@@ -1,15 +1,15 @@
 package me.wolfii.mixin;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import me.wolfii.DrawContextFloatDrawTexture;
 import me.wolfii.SubpixelPositionedTexturedQuadGuiElementRenderState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.resources.Identifier;
 import org.joml.Matrix3x2f;
 import org.joml.Matrix3x2fStack;
@@ -37,11 +37,11 @@ public class GuiGraphicsExtractorMixin implements DrawContextFloatDrawTexture {
     private GuiGraphicsExtractor.ScissorStack scissorStack;
 
     @Unique
-    public void centered_crosshair$blitSprite(RenderPipeline renderPipeline, Identifier location, float x, float y, int width, int height) {
+    public void centered_crosshair$blitSprite(GuiPipeline pipeline, Identifier location, float x, float y, int width, int height) {
         if (width == 0 || height == 0) return;
         TextureAtlasSprite sprite = this.guiSprites.getSprite(location);
         this.blitSprite(
-            renderPipeline,
+            pipeline,
             sprite.atlasLocation(),
             x,
             x + width,
@@ -56,11 +56,11 @@ public class GuiGraphicsExtractorMixin implements DrawContextFloatDrawTexture {
     }
 
     @Unique
-    void blitSprite(RenderPipeline renderPipeline, Identifier location, float x1, float x2, float y1, float y2, float u1, float u2, float v1, float v2, int color) {
-        AbstractTexture abstractTexture = this.minecraft.getTextureManager().getTexture(location);
+    void blitSprite(GuiPipeline pipeline, Identifier location, float x1, float x2, float y1, float y2, float u1, float u2, float v1, float v2, int color) {
+        TextureHandle textureHandle = this.minecraft.getTextureManager().getTexture(location);
         this.guiRenderState.addGuiElement(new SubpixelPositionedTexturedQuadGuiElementRenderState(
-            renderPipeline,
-            TextureSetup.singleTexture(abstractTexture.getTextureView(), abstractTexture.getSampler()),
+            pipeline,
+            TextureSetup.singleTexture(textureHandle.textureView(), textureHandle.sampler()),
             new Matrix3x2f(this.pose),
             x1,
             y1,

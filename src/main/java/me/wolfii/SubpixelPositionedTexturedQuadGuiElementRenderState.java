@@ -1,14 +1,14 @@
 package me.wolfii;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import org.joml.Matrix3x2f;
 
 public record SubpixelPositionedTexturedQuadGuiElementRenderState(
-    RenderPipeline pipeline,
+    GuiPipeline pipeline,
     TextureSetup textureSetup,
     Matrix3x2f pose,
     float x1,
@@ -24,7 +24,7 @@ public record SubpixelPositionedTexturedQuadGuiElementRenderState(
     ScreenRectangle bounds
 ) implements GuiElementRenderState {
     public SubpixelPositionedTexturedQuadGuiElementRenderState(
-        RenderPipeline pipeline,
+        GuiPipeline pipeline,
         TextureSetup textureSetup,
         Matrix3x2f pose,
         float x1,
